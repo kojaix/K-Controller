@@ -1,0 +1,11 @@
+{
+    "name": "SDL Universal",
+    "id": "sdl_universal",
+    "description": "Perfil universal para jogos e emuladores compatíveis com SDL",
+    "buttons": {
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Xbox",
+    "id": "xbox",
+    "description": "Layout padrão Xbox",
+    "buttons": {
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y"
+    }
+}

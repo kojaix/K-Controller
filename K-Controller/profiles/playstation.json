@@ -1,0 +1,11 @@
+{
+    "name": "PlayStation",
+    "id": "playstation",
+    "description": "Layout de símbolos PlayStation",
+    "buttons": {
+        "A": "CROSS",
+        "B": "CIRCLE",
+        "X": "TRIANGLE",
+        "Y": "SQUARE"
+    }
+}

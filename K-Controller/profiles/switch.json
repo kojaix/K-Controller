@@ -1,0 +1,11 @@
+{
+    "name": "Nintendo Switch",
+    "id": "switch",
+    "description": "Layout padrão Nintendo Switch",
+    "buttons": {
+        "A": "B",
+        "B": "A",
+        "X": "X",
+        "Y": "Y"
+    }
+}
