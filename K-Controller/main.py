@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+"""K-Controller - Generic gamepad mapper for Linux."""
+
 from app.application import Application
 
 

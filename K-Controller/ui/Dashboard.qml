@@ -31,12 +31,14 @@ Item {
                 }
 
                 Text {
-                    text: "Gerencie seus controles e personalize sua experiência."
+                    text: "Gerencie seus controles e personalize o mapeamento para qualquer jogo ou emulador no Linux."
                     color: "#a8b5c7"
                     font.pixelSize: 15
+                    wrapMode: Text.WordWrap
+                    width: parent.width
                 }
 
-                // Cards de resumo
+                // Summary cards
                 Row {
                     width: parent.width
                     spacing: 18
@@ -54,37 +56,42 @@ Item {
                                 title: "Perfis salvos",
                                 value: String(profileManager.availableProfiles.length),
                                 description: "Incluindo perfis personalizados"
+                            },
+                            {
+                                title: "Perfil ativo",
+                                value: profileManager.activeProfile,
+                                description: "Identidade do controle virtual"
                             }
                         ]
 
                         delegate: Rectangle {
-                            width: (contentColumn.width - 18) / 2
-                            height: 120
+                            width: (contentColumn.width - 36) / 3
+                            height: 115
                             radius: 12
                             color: "#263548"
 
                             Column {
                                 anchors.fill: parent
-                                anchors.margins: 18
-                                spacing: 8
+                                anchors.margins: 16
+                                spacing: 6
 
                                 Text {
                                     text: modelData.title
                                     color: "#a8b5c7"
-                                    font.pixelSize: 14
+                                    font.pixelSize: 13
                                 }
-
                                 Text {
                                     text: modelData.value
                                     color: "#ffffff"
-                                    font.pixelSize: 26
+                                    font.pixelSize: 24
                                     font.bold: true
+                                    elide: Text.ElideRight
+                                    width: parent.width
                                 }
-
                                 Text {
                                     text: modelData.description
                                     color: "#8193a8"
-                                    font.pixelSize: 12
+                                    font.pixelSize: 11
                                     elide: Text.ElideRight
                                     width: parent.width
                                 }
@@ -96,11 +103,11 @@ Item {
                 Text {
                     text: "Controles em tempo real"
                     color: "#ffffff"
-                    font.pixelSize: 21
+                    font.pixelSize: 20
                     font.bold: true
+                    topPadding: 8
                 }
 
-                // Painéis dinâmicos (1 a 4)
                 Flow {
                     width: parent.width
                     spacing: 18
@@ -110,10 +117,10 @@ Item {
 
                         ControllerPanel {
                             width: (contentColumn.width - 18) / 2
-                            height: 410
-
-                            // Só mostra se o slot existir
-                            visible: controllerBridge.controllers.hasOwnProperty("Joystick " + (index + 1))
+                            height: 390
+                            visible: appSettings.showDisconnectedSlots
+                                     || (controllerBridge.controllers["Joystick " + (index + 1)]
+                                         && controllerBridge.controllers["Joystick " + (index + 1)].connected)
 
                             controllerName: "Joystick " + (index + 1)
                             controllerData: controllerBridge.controllers["Joystick " + (index + 1)] || {}

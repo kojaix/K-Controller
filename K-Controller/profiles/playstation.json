@@ -1,11 +1,27 @@
 {
     "name": "PlayStation",
     "id": "playstation",
-    "description": "Layout de símbolos PlayStation",
+    "description": "Layout de símbolos DualShock / DualSense",
+    "device_profile": "playstation",
     "buttons": {
         "A": "CROSS",
         "B": "CIRCLE",
         "X": "TRIANGLE",
-        "Y": "SQUARE"
+        "Y": "SQUARE",
+        "L1": "L1",
+        "R1": "R1",
+        "L2": "L2",
+        "R2": "R2",
+        "L3": "L3",
+        "R3": "R3",
+        "SELECT": "SELECT",
+        "START": "START",
+        "HOME": "HOME"
+    },
+    "player_mappings": {
+        "Joystick 1": {},
+        "Joystick 2": {},
+        "Joystick 3": {},
+        "Joystick 4": {}
     }
 }
